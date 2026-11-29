@@ -1,8 +1,8 @@
 {
   "world": {
     "distDir": "./dist",
-    "title": "サンプルワールド",
-    "description": "React Three FiberとRapierで作られたサンプルワールドです",
+    "title": "WebGPU テストワールド",
+    "description": "WebGPURenderer での描画を Quest 3 実機で確かめるためのワールド",
     "thumbnailPath": "thumbnail.png",
     "buildCommand": "npm run build",
     "ignore": [
@@ -31,6 +31,12 @@
     "camera": {
       "near": 0.1,
       "far": 1000
-    }
+    },
+    "renderer": "webgpu",
+    "items": [
+      "00000000-0000-4000-8000-0000000000c1",
+      "00000000-0000-4000-8000-0000000000c2",
+      "00000000-0000-4000-8000-0000000000c3"
+    ]
   }
 }

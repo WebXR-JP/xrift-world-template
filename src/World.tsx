@@ -1,9 +1,11 @@
-import { SpawnPoint } from '@xrift/world-components'
+import { Item, SpawnPoint } from '@xrift/world-components'
 import { RigidBody } from '@react-three/rapier'
 import { useRef } from 'react'
 import { Mesh } from 'three'
+import { MaterialShowcase } from './components/MaterialShowcase'
+import { RendererIndicator } from './components/RendererIndicator'
 import { Skybox } from './components/Skybox'
-import { COLORS, WORLD_CONFIG } from './constants'
+import { COLORS, TEST_ITEMS, WORLD_CONFIG } from './constants'
 
 export interface WorldProps {
   position?: [number, number, number]
@@ -66,6 +68,20 @@ export const World: React.FC<WorldProps> = ({ position = [0, 0, 0], scale = 1 })
           <meshLambertMaterial color={COLORS.wall} />
         </mesh>
       </RigidBody>
+
+      {/* ========== WebGPU の確認 ========== */}
+      <RendererIndicator position={[0, 2, 4]} />
+      <MaterialShowcase />
+
+      {/* ========== アイテムの対応レンダラー（左から WebGL 専用・WebGPU 専用・両対応） ========== */}
+      {TEST_ITEMS.map((item) => (
+        <Item
+          key={item.placementId}
+          placementId={item.placementId}
+          itemId={item.itemId}
+          position={[item.x, 0, 5]}
+        />
+      ))}
 
       {/* ========== スポーン ========== */}
       <group position={[0, 0, 8]}>
