@@ -50,6 +50,13 @@ export default defineConfig(({ mode }) => ({
         'three/addons/loaders/KTX2Loader.js': {
           singleton: true,
         },
+        // WebGPU 用。ホストの WebGPURenderer と同じ実体を借りる（自前で持つと three.core が二重になる）
+        'three/webgpu': {
+          singleton: true,
+        },
+        'three/tsl': {
+          singleton: true,
+        },
         '@react-three/fiber': {
           singleton: true,
           requiredVersion: '*',

@@ -5,6 +5,7 @@ import { Mesh } from 'three'
 import { MaterialShowcase } from './components/MaterialShowcase'
 import { RendererIndicator } from './components/RendererIndicator'
 import { Skybox } from './components/Skybox'
+import { TslShowcase } from './components/TslShowcase'
 import { COLORS, TEST_ITEMS, WORLD_CONFIG } from './constants'
 
 export interface WorldProps {
@@ -72,6 +73,7 @@ export const World: React.FC<WorldProps> = ({ position = [0, 0, 0], scale = 1 })
       {/* ========== WebGPU の確認 ========== */}
       <RendererIndicator position={[0, 2, 4]} />
       <MaterialShowcase />
+      <TslShowcase position={[-4, 1.5, 4]} />
 
       {/* ========== アイテムの対応レンダラー（左から WebGL 専用・WebGPU 専用・両対応） ========== */}
       {TEST_ITEMS.map((item) => (
