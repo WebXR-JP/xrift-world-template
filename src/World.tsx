@@ -1,4 +1,4 @@
-import { Item, SpawnPoint } from '@xrift/world-components'
+import { Item, Mirror, SpawnPoint } from '@xrift/world-components'
 import { RigidBody } from '@react-three/rapier'
 import { useRef } from 'react'
 import { Mesh } from 'three'
@@ -74,6 +74,7 @@ export const World: React.FC<WorldProps> = ({ position = [0, 0, 0], scale = 1 })
       <RendererIndicator position={[0, 2, 4]} />
       <MaterialShowcase />
       <TslShowcase position={[-4, 1.5, 4]} />
+      <Mirror position={[5, 1.8, 5]} rotation={[0, -Math.PI / 5, 0]} size={[4, 3]} />
 
       {/* ========== アイテムの対応レンダラー（左から WebGL 専用・WebGPU 専用・両対応） ========== */}
       {TEST_ITEMS.map((item) => (
