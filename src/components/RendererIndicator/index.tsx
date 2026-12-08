@@ -29,8 +29,12 @@ export interface RendererIndicatorProps {
  * 判定結果は userData.renderer にも入れる（DevTools から読めるように）
  */
 export const RendererIndicator: React.FC<RendererIndicatorProps> = ({ position = [0, 2, 4] }) => {
-  const gl = useThree((state) => state.gl) as unknown as RendererLike
-  const kind = useMemo(() => detectRenderer(gl), [gl])
+  // v10 では state.renderer が正。state.gl は非推奨で、読むと警告が出る。
+  // 開発用の依存がまだ R3F 9（state.renderer が無い）なので、無いときだけ gl に戻す
+  const renderer = useThree(
+    (state) => ((state as { renderer?: unknown }).renderer ?? state.gl) as RendererLike,
+  )
+  const kind = useMemo(() => detectRenderer(renderer), [renderer])
 
   return (
     <group position={position} name="renderer-indicator" userData={{ renderer: kind }}>
