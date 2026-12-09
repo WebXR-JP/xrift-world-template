@@ -74,7 +74,14 @@ export const World: React.FC<WorldProps> = ({ position = [0, 0, 0], scale = 1 })
       <RendererIndicator position={[0, 2, 4]} />
       <MaterialShowcase />
       <TslShowcase position={[-4, 1.5, 4]} />
-      <Mirror position={[5, 1.8, 5]} rotation={[0, -Math.PI / 5, 0]} size={[4, 3]} />
+      {/* 反射の解像度上限。既定の 512 では 4x3m の鏡を近くで見ると粗いため、長辺 2048 まで許す。
+          画面上で小さく見えているときは Mirror 側で描画範囲が自動で縮むので、遠くでの負荷は増えない */}
+      <Mirror
+        position={[5, 1.8, 5]}
+        rotation={[0, -Math.PI / 5, 0]}
+        size={[4, 3]}
+        textureResolution={2048}
+      />
 
       {/* ========== アイテムの対応レンダラー（左から WebGL 専用・WebGPU 専用・両対応） ========== */}
       {TEST_ITEMS.map((item) => (
