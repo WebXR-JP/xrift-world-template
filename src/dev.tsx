@@ -2,10 +2,11 @@
  * 開発環境用エントリーポイント
  *
  * ローカル開発時（npm run dev）に使用されます。
- * 本番ビルド（npm run build）では使用されません。
+ * 本番ビルド（npm run build）では使用されません（vite.config.ts で入口から外しています）。
  */
 
-import { DevEnvironment, XRiftProvider } from '@xrift/world-components'
+import { XRiftProvider } from '@xrift/world-components'
+import { DevEnvironment } from '@xrift/world-components/dev'
 import type { CameraConfig, PhysicsConfig } from '@xrift/world-components'
 import { createRoot } from 'react-dom/client'
 import { World } from './World'

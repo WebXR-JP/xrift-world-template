@@ -82,6 +82,12 @@ export default defineConfig(({ mode }) => ({
     minify: false,
     cssCodeSplit: false,
     assetsDir: '',
+    rollupOptions: {
+      // 本番で配信するのは remoteEntry.js（World）だけ。開発用の index.html（dev.tsx）は組み立てない。
+      // 組み立てると DevEnvironment の VR エミュレーターなどが dist に出力され、
+      // xrift upload のセキュリティチェックで弾かれる
+      input: [],
+    },
   },
   resolve: {
     alias: {
