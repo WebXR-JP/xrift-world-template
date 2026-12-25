@@ -54,6 +54,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@xrift/world-components": "^0.80.0"
+    "@xrift/world-components": "^0.81.0"
   }
 }
